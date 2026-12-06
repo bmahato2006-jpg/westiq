@@ -1,212 +1,350 @@
-import React, { useState } from "react";
-import { ShoppingBag, Wand2, Gift, Sparkles } from "lucide-react";
-import ProductMockup from "./ProductMockup";
-import { CATALOG_PRODUCTS, COMBO_BANNER_ITEM } from "../data/studioData";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight } from "lucide-react";
+import {
+  CATALOG_PRODUCTS,
+  LOOKBOOK_FEATURED,
+  COMBO_BANNER_ITEM,
+} from "../data/products";
 
-const CATEGORIES = ["All", "T-Shirts", "Cups & Mugs", "Keychains", "Photo Frames", "Gift Combos"];
+gsap.registerPlugin(ScrollTrigger);
+
+const CATEGORIES = [
+  "All",
+  "T-Shirts",
+  "Cups & Mugs",
+  "Keychains",
+  "Photo Frames",
+  "Gift Combos",
+];
 
 export default function ProductCatalog({ onCustomizeProduct, onAddToCart }) {
   const [activeCategory, setActiveCategory] = useState("All");
+  const sectionRef = useRef(null);
 
   const filtered =
     activeCategory === "All"
       ? CATALOG_PRODUCTS
       : CATALOG_PRODUCTS.filter((item) => item.category === activeCategory);
 
-  const handleCardTilt = (e) => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(800px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
-  };
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".editorial-reveal").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(100% 0 0 0)" },
+          {
+            clipPath: "inset(0% 0 0 0)",
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
-  const resetCardTilt = (e) => {
-    e.currentTarget.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)";
-  };
+  const [featuredTee, stackedMug, stackedFrame] = LOOKBOOK_FEATURED;
 
   return (
-    <section id="catalog" className="relative py-16 sm:py-24 border-b border-[#E7E0D5]">
-      <span className="reg-mark absolute top-5 left-5 text-[#141311]/30" />
-      <span className="reg-mark absolute top-5 right-5 text-[#141311]/30" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header & Filter Pills */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#E63B2E] font-semibold">
-              02 / Curated Studio Blanks
-            </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#141311] mt-2">
-              READY TO{" "}
-              <span className="font-serif italic font-normal text-[#E63B2E]">
-                Personalize
-              </span>
-            </h2>
+    <section
+      id="catalog"
+      ref={sectionRef}
+      className="py-16 sm:py-24 border-b border-[#E5E0D8]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* ASYMMETRIC LOOKBOOK GRID */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5E0D8]">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-[#121212]/55">
+                02 / Editorial Lookbook
+              </p>
+              <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#121212] mt-2">
+                Single piece or 500 —{" "}
+                <span className="font-serif italic font-normal">
+                  same sharp print.
+                </span>
+              </h2>
+            </div>
+            <p className="text-sm text-[#121212]/65 max-w-xs">
+              Heavyweight blanks curated in-house for sharp colour reproduction.
+            </p>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-            {CATEGORIES.map((cat) => {
-              const active = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`snap-start shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                    active
-                      ? "bg-[#141311] text-[#F7F3EC] shadow-sm"
-                      : "bg-white text-[#141311]/75 border border-[#E7E0D5] hover:border-[#141311]"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+          <div className="grid lg:grid-cols-12 border-b border-[#E5E0D8]">
+            {/* Large Featured T-Shirt Visual */}
+            <div className="lg:col-span-7 lg:border-r border-[#E5E0D8] py-6 lg:pr-8">
+              <div
+                data-cursor="VIEW"
+                className="group relative aspect-[4/5] overflow-hidden bg-[#EAE6DD] editorial-reveal"
+              >
+                <img
+                  src={featuredTee.image}
+                  alt={featuredTee.title}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                {/* Quick-add bar sliding up on hover */}
+                <div className="absolute inset-x-0 bottom-0 bg-[#F6F4EF]/95 border-t border-[#E5E0D8] p-4 flex items-center justify-between gap-3 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300 ease-out">
+                  <div>
+                    <p className="font-display font-bold text-base tracking-tight text-[#121212]">
+                      {featuredTee.title}
+                    </p>
+                    <p className="font-mono text-xs text-[#121212]/65">
+                      ₹{featuredTee.price}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => onCustomizeProduct(featuredTee.type)}
+                      className="px-3.5 py-2 text-xs font-medium border border-[#121212]/25 text-[#121212] hover:border-[#121212]"
+                    >
+                      Customize
+                    </button>
+                    <button
+                      onClick={() =>
+                        onAddToCart({
+                          id: featuredTee.id,
+                          type: featuredTee.type,
+                          title: featuredTee.title,
+                          price: featuredTee.price,
+                          color: featuredTee.defaultColor,
+                          size: "L",
+                          customText: "WESTIQ",
+                          quantity: 1,
+                        })
+                      }
+                      className="px-4 py-2 text-xs font-medium bg-[#121212] text-[#F6F4EF] hover:bg-[#D9381E] transition-colors"
+                    >
+                      + Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 flex items-baseline justify-between">
+                <div>
+                  <h3 className="font-display font-bold text-lg tracking-tight text-[#121212]">
+                    {featuredTee.title}
+                  </h3>
+                  <p className="text-sm text-[#121212]/65">
+                    {featuredTee.subtitle}
+                  </p>
+                </div>
+                <span className="font-mono text-sm font-semibold text-[#121212]">
+                  ₹{featuredTee.price}
+                </span>
+              </div>
+            </div>
 
-        {/* 2-Column Mobile / 3-Column Desktop Product Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          {filtered.map((item) => (
-            <article
-              key={item.id}
-              data-tilt-card
-              onMouseMove={handleCardTilt}
-              onMouseLeave={resetCardTilt}
-              data-cursor="VIEW"
-              className="group bg-white rounded-2xl sm:rounded-3xl border border-[#E7E0D5] p-3 sm:p-5 flex flex-col justify-between transition-transform duration-200 ease-out shadow-xs hover:shadow-[0_20px_45px_-15px_rgba(20,19,17,0.12)]"
-            >
-              <div>
-                {/* Top Badge & Price */}
-                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 sm:mb-3">
-                  <span
-                    className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white"
-                    style={{ backgroundColor: item.badgeColor }}
+            {/* 2 Stacked Smaller Mug / Frame Cards */}
+            <div className="lg:col-span-5 flex flex-col divide-y divide-[#E5E0D8]">
+              {[stackedMug, stackedFrame].map((item) => (
+                <div key={item.id} className="py-6 lg:pl-8 flex-1 flex flex-col justify-between">
+                  <div
+                    data-cursor="VIEW"
+                    className="group relative aspect-[4/3] overflow-hidden bg-[#EAE6DD] editorial-reveal"
                   >
-                    {item.badge}
-                  </span>
-                  <div className="flex items-baseline gap-1.5 font-mono">
-                    <span className="text-[10px] sm:text-xs line-through text-[#141311]/40">
-                      ₹{item.mrp}
-                    </span>
-                    <span className="text-sm sm:text-base font-bold text-[#141311]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-[#F6F4EF]/95 border-t border-[#E5E0D8] p-3 flex items-center justify-between gap-2 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300 ease-out">
+                      <span className="font-mono text-xs text-[#121212]">
+                        ₹{item.price}
+                      </span>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => onCustomizeProduct(item.type)}
+                          className="px-3 py-1.5 text-xs font-medium border border-[#121212]/25 text-[#121212]"
+                        >
+                          Customize
+                        </button>
+                        <button
+                          onClick={() =>
+                            onAddToCart({
+                              id: item.id,
+                              type: item.type,
+                              title: item.title,
+                              price: item.price,
+                              color: item.defaultColor,
+                              size: "Standard",
+                              customText: "WESTIQ",
+                              quantity: 1,
+                            })
+                          }
+                          className="px-3.5 py-1.5 text-xs font-medium bg-[#121212] text-[#F6F4EF] hover:bg-[#D9381E] transition-colors"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-baseline justify-between gap-4">
+                    <div>
+                      <h3 className="font-display font-bold text-base tracking-tight text-[#121212]">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#121212]/65 mt-0.5">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                    <span className="font-mono text-sm font-semibold text-[#121212] shrink-0">
                       ₹{item.price}
                     </span>
                   </div>
                 </div>
-
-                {/* Mockup Preview Stage */}
-                <div className="h-36 sm:h-56 rounded-xl sm:rounded-2xl bg-[#F7F3EC]/75 border border-[#E7E0D5]/70 flex items-center justify-center p-2 sm:p-4 overflow-hidden mb-3 sm:mb-4">
-                  <ProductMockup
-                    type={item.type}
-                    colorHex={item.defaultColor}
-                    presetId={item.presetId}
-                    customText={item.customText}
-                    textColor="auto"
-                    className="group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-
-                <h3 className="font-display font-bold text-sm sm:text-lg text-[#141311] leading-snug line-clamp-2">
-                  {item.title}
-                </h3>
-                <p className="text-[11px] sm:text-xs text-[#141311]/65 mt-1 line-clamp-2">
-                  {item.subtitle}
-                </p>
-              </div>
-
-              {/* Card Actions */}
-              <div className="grid grid-cols-2 gap-1.5 sm:gap-2.5 mt-3 sm:mt-5 pt-3 sm:pt-4 border-t border-[#E7E0D5]">
-                <button
-                  onClick={() =>
-                    onCustomizeProduct(item.type === "combo" ? "tshirt" : item.type)
-                  }
-                  data-cursor="CUSTOMIZE"
-                  className="inline-flex items-center justify-center gap-1 py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl bg-[#F7F3EC] border border-[#E7E0D5] text-[#141311] text-[11px] sm:text-xs font-semibold hover:bg-[#141311] hover:text-[#F7F3EC] transition-colors"
-                >
-                  <Wand2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                  <span className="truncate">Customize</span>
-                </button>
-                <button
-                  onClick={() =>
-                    onAddToCart({
-                      id: item.id,
-                      type: item.type,
-                      title: item.title,
-                      price: item.price,
-                      color: item.defaultColor,
-                      size: item.type === "tshirt" ? "L" : "Standard",
-                      customText: item.customText,
-                      quantity: 1,
-                    })
-                  }
-                  data-cursor="ADD +"
-                  className="inline-flex items-center justify-center gap-1 py-2 px-2 sm:py-2.5 sm:px-3 rounded-xl bg-[#141311] text-[#F7F3EC] text-[11px] sm:text-xs font-semibold hover:bg-[#E63B2E] transition-colors"
-                >
-                  <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                  <span>+ Add</span>
-                </button>
-              </div>
-            </article>
-          ))}
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Highlighted Bestseller Gift Combo Banner */}
-        <div className="mt-12 rounded-3xl bg-[#141311] text-[#F7F3EC] p-6 sm:p-10 border border-[#141311] relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#E63B2E]/20 blur-2xl pointer-events-none" />
-          <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F59E0B] text-[#141311] font-mono text-[11px] font-bold uppercase tracking-wider">
-                <Gift className="w-3.5 h-3.5" />
-                <span>Bestseller Gift Combo • Save 48%</span>
-              </div>
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
-                {COMBO_BANNER_ITEM.title}
-              </h3>
-              <p className="text-sm sm:text-base text-[#F7F3EC]/75">
-                {COMBO_BANNER_ITEM.subtitle} — packed in our signature kraft gift
-                box with a handwritten note card.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <div className="font-mono">
-                  <span className="text-sm line-through text-[#F7F3EC]/45 mr-2">
-                    ₹{COMBO_BANNER_ITEM.mrp}
-                  </span>
-                  <span className="text-3xl font-bold text-[#F59E0B]">
-                    ₹{COMBO_BANNER_ITEM.price}
-                  </span>
-                </div>
-                <button
-                  onClick={() =>
-                    onAddToCart({
-                      id: COMBO_BANNER_ITEM.id,
-                      type: "combo",
-                      title: COMBO_BANNER_ITEM.title,
-                      price: COMBO_BANNER_ITEM.price,
-                      color: COMBO_BANNER_ITEM.color,
-                      size: COMBO_BANNER_ITEM.size,
-                      customText: COMBO_BANNER_ITEM.customText,
-                      quantity: 1,
-                    })
-                  }
-                  data-magnetic
-                  data-cursor="ADD +"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E63B2E] text-white font-semibold text-sm hover:bg-[#d12f23] transition-colors shadow-lg"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>1-Click Add Combo to Bag</span>
-                </button>
-              </div>
+        {/* FILTERABLE CATALOG */}
+        <div>
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+            <h3 className="font-display font-bold text-2xl tracking-tight text-[#121212]">
+              All Studio Blanks
+            </h3>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+              {CATEGORIES.map((cat) => {
+                const active = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`snap-start shrink-0 px-4 py-2 text-xs font-medium border transition-colors ${
+                      active
+                        ? "bg-[#121212] text-[#F6F4EF] border-[#121212]"
+                        : "bg-transparent text-[#121212]/70 border-[#E5E0D8] hover:border-[#121212]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            <div className="lg:col-span-5 h-52 sm:h-60 flex items-center justify-center">
-              <ProductMockup
-                type="combo"
-                presetId="polaroid-love"
-                customText="GIFT BOX"
-              />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {filtered.map((item) => (
+              <article key={item.id} className="group flex flex-col">
+                <div
+                  data-cursor="VIEW"
+                  className="relative aspect-[4/5] overflow-hidden bg-[#EAE6DD] border border-[#E5E0D8]"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  {/* Quick-Add Bar sliding up on hover (always visible on mobile) */}
+                  <div className="absolute inset-x-0 bottom-0 bg-[#F6F4EF]/95 border-t border-[#E5E0D8] p-2 sm:p-3 grid grid-cols-2 gap-1.5 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300 ease-out">
+                    <button
+                      onClick={() =>
+                        onCustomizeProduct(
+                          item.type === "combo" ? "tshirt" : item.type
+                        )
+                      }
+                      className="py-1.5 text-[11px] font-medium border border-[#121212]/25 text-[#121212] hover:border-[#121212]"
+                    >
+                      Customize
+                    </button>
+                    <button
+                      onClick={() =>
+                        onAddToCart({
+                          id: item.id,
+                          type: item.type,
+                          title: item.title,
+                          price: item.price,
+                          color: item.defaultColor,
+                          size: item.type === "tshirt" ? "L" : "Standard",
+                          customText: "WESTIQ",
+                          quantity: 1,
+                        })
+                      }
+                      className="py-1.5 text-[11px] font-medium bg-[#121212] text-[#F6F4EF] hover:bg-[#D9381E] transition-colors"
+                    >
+                      + Add
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex items-start justify-between gap-2">
+                  <div>
+                    <h4 className="font-display font-bold text-sm tracking-tight text-[#121212] leading-snug">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-[#121212]/60 mt-0.5 line-clamp-1">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                  <div className="text-right font-mono shrink-0">
+                    <span className="block text-xs font-semibold text-[#121212]">
+                      ₹{item.price}
+                    </span>
+                    <span className="block text-[10px] line-through text-[#121212]/40">
+                      ₹{item.mrp}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* CLEAN GIFT COMBO STRIP */}
+        <div className="border border-[#E5E0D8] bg-white p-6 sm:p-10 grid md:grid-cols-12 gap-8 items-center">
+          <div className="md:col-span-7 space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#121212]/55">
+              Gift Edition • Save ₹{COMBO_BANNER_ITEM.mrp - COMBO_BANNER_ITEM.price}
+            </p>
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#121212]">
+              {COMBO_BANNER_ITEM.title}
+            </h3>
+            <p className="text-sm text-[#121212]/70 max-w-lg">
+              {COMBO_BANNER_ITEM.subtitle}. Packed in kraft studio boxing.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="font-mono">
+                <span className="text-sm line-through text-[#121212]/40 mr-2">
+                  ₹{COMBO_BANNER_ITEM.mrp}
+                </span>
+                <span className="text-2xl font-bold text-[#121212]">
+                  ₹{COMBO_BANNER_ITEM.price}
+                </span>
+              </div>
+              <button
+                onClick={() =>
+                  onAddToCart({
+                    id: COMBO_BANNER_ITEM.id,
+                    type: "combo",
+                    title: COMBO_BANNER_ITEM.title,
+                    price: COMBO_BANNER_ITEM.price,
+                    color: COMBO_BANNER_ITEM.color,
+                    size: COMBO_BANNER_ITEM.size,
+                    customText: COMBO_BANNER_ITEM.customText,
+                    quantity: 1,
+                  })
+                }
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D9381E] text-white font-medium text-sm hover:bg-[#b82d17] transition-colors"
+              >
+                <span>Add Gift Box</span>
+                <ArrowUpRight className="w-4 h-4 stroke-[1.75]" />
+              </button>
             </div>
+          </div>
+          <div className="md:col-span-5 aspect-[4/3] overflow-hidden bg-[#EAE6DD] border border-[#E5E0D8]">
+            <img
+              src={COMBO_BANNER_ITEM.image}
+              alt={COMBO_BANNER_ITEM.title}
+              className="w-full h-full object-cover"
+            />
           </div>
         </div>
       </div>

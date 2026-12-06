@@ -1,28 +1,28 @@
 import React from "react";
 
 const ROW_ONE = [
-  "240 GSM OVERSIZED TEES",
+  "240 GSM COMBED COTTON",
   "•",
-  "PHOTO COFFEE MUGS",
+  "SUBLIMATION CERAMIC MUGS",
   "•",
-  "CAST ACRYLIC KEYCHAINS",
+  "LASER-CUT ACRYLIC KEYCHAINS",
   "•",
-  "TEAK WOOD PHOTO FRAMES",
+  "MATTE WOODEN FRAMES",
   "•",
-  "NO MINIMUM ORDER (1 PC OK)",
+  "PRINTED IN-HOUSE",
   "•",
 ];
 
 const ROW_TWO = [
-  "BULK COLLEGE & FEST ORDERS",
+  "DISPATCHED IN 24 HRS",
   "•",
-  "CORPORATE GIFT HAMPERS",
+  "SINGLE PIECE OR 500",
   "•",
-  "24-HR STUDIO DISPATCH",
+  "BULK COLLEGE & STUDIO ORDERS",
   "•",
-  "WASH-PROOF HD SUBLIMATION",
+  "PAN-INDIA DELIVERY",
   "•",
-  "STARTS AT JUST ₹99",
+  "STARTS ₹99",
   "•",
 ];
 
@@ -30,17 +30,16 @@ export default function Marquee() {
   return (
     <section
       aria-label="Studio Highlights"
-      className="marquee-wrapper bg-[#141311] text-[#F7F3EC] py-4 border-y border-[#141311] overflow-hidden select-none"
+      className="marquee-wrapper bg-[#121212] text-[#F6F4EF] py-3.5 border-y border-[#121212] overflow-hidden select-none"
     >
-      {/* Row 1: Left */}
       <div className="animate-marquee-left items-center gap-6 whitespace-nowrap">
         {[...ROW_ONE, ...ROW_ONE, ...ROW_ONE].map((item, i) => (
           <span
             key={i}
             className={
               item === "•"
-                ? "text-[#E63B2E] font-bold text-lg"
-                : "font-display font-bold text-sm sm:text-base tracking-wider uppercase"
+                ? "text-[#F6F4EF]/35 text-sm"
+                : "font-display font-bold text-xs sm:text-sm tracking-wider uppercase"
             }
           >
             {item}
@@ -48,15 +47,14 @@ export default function Marquee() {
         ))}
       </div>
 
-      {/* Row 2: Right */}
-      <div className="animate-marquee-right items-center gap-6 whitespace-nowrap mt-2 opacity-80">
+      <div className="animate-marquee-right items-center gap-6 whitespace-nowrap mt-1.5 opacity-65">
         {[...ROW_TWO, ...ROW_TWO, ...ROW_TWO].map((item, i) => (
           <span
             key={i}
             className={
               item === "•"
-                ? "text-[#F59E0B] font-bold text-sm"
-                : "font-mono text-xs sm:text-sm tracking-widest uppercase"
+                ? "text-[#F6F4EF]/35 text-xs"
+                : "font-mono text-[11px] tracking-widest uppercase"
             }
           >
             {item}

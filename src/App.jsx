@@ -11,7 +11,7 @@ import BeforeAfterSlider from "./components/BeforeAfterSlider";
 import ProductCatalog from "./components/ProductCatalog";
 import LivePrintStudio from "./components/LivePrintStudio";
 import ProcessTimeline from "./components/ProcessTimeline";
-import Reviews from "./components/Reviews";
+import InsideOurStudio from "./components/InsideOurStudio";
 import CartDrawer from "./components/CartDrawer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import Footer from "./components/Footer";
@@ -27,7 +27,6 @@ export default function App() {
   const [activeMobileTab, setActiveMobileTab] = useState("hero");
   const lenisRef = useRef(null);
 
-  // Initialize Lenis smooth scrolling + GSAP ScrollTrigger sync
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
@@ -102,17 +101,11 @@ export default function App() {
   const totalBagCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-[100dvh] bg-[#F7F3EC] text-[#141311] relative overflow-x-hidden pb-24 md:pb-0">
-      {/* Subtle Paper Grain Overlay */}
-      <div className="paper-grain" />
-
-      {/* CMYK Ink-Press Preloader */}
+    <div className="min-h-[100dvh] bg-[#F6F4EF] text-[#121212] relative overflow-x-hidden pb-24 md:pb-0">
       {!preloaderDone && <Preloader onComplete={() => setPreloaderDone(true)} />}
 
-      {/* Desktop Custom Magnetic Cursor */}
       <CustomCursor />
 
-      {/* Sticky Editorial Navbar */}
       <Navbar
         cartCount={totalBagCount}
         onOpenCart={() => setCartOpen(true)}
@@ -135,12 +128,11 @@ export default function App() {
           onAddToCart={handleAddToCart}
         />
         <ProcessTimeline />
-        <Reviews />
+        <InsideOurStudio />
       </main>
 
       <Footer onScrollTo={scrollToSection} />
 
-      {/* Slide-Over Shopping Bag */}
       <CartDrawer
         isOpen={cartOpen}
         onClose={() => setCartOpen(false)}
@@ -149,10 +141,8 @@ export default function App() {
         onRemoveItem={handleRemoveItem}
       />
 
-      {/* Floating Magnetic WhatsApp Button (Desktop) */}
       <WhatsAppFloat />
 
-      {/* Sticky Thumb-Friendly Mobile Bottom App Bar */}
       <MobileBottomBar
         activeTab={activeMobileTab}
         cartCount={totalBagCount}
