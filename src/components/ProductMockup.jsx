@@ -76,7 +76,7 @@ export default function ProductMockup({
   colorHex = "#F5F0E6",
   presetId = "chai-club",
   uploadedImage = null,
-  customText = "INKCRAFT",
+  customText = "WESTIQ",
   textColor = "#141311",
   textFont = "Syne",
   scale = 1,

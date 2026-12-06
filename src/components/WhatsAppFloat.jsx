@@ -4,7 +4,7 @@ import { WHATSAPP_NUMBER } from "../config";
 
 export default function WhatsAppFloat() {
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi INKCRAFT STUDIO! I'd like help with a custom print order."
+    "Hi WESTIQ! I'd like help with a custom print order."
   )}`;
 
   return (

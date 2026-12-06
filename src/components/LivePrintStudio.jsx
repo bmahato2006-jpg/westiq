@@ -30,7 +30,7 @@ export default function LivePrintStudio({ selectedProductType, onAddToCart }) {
   const [size, setSize] = useState(PRODUCT_TYPES.tshirt.sizes[2] || "L");
   const [uploadedImage, setUploadedImage] = useState(null);
   const [presetId, setPresetId] = useState("chai-club");
-  const [customText, setCustomText] = useState("INKCRAFT STUDIO");
+  const [customText, setCustomText] = useState("WESTIQ");
   const [textColor, setTextColor] = useState("auto");
   const [textFont, setTextFont] = useState("Syne");
   const [scale, setScale] = useState(1);
@@ -139,7 +139,7 @@ export default function LivePrintStudio({ selectedProductType, onAddToCart }) {
   };
 
   const whatsappDirectUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hi INKCRAFT STUDIO! I'd like to order:\n• Product: Custom ${currentProduct.name}\n• Base Colour: ${baseColor.name}\n• Size: ${size}\n• Quantity: ${quantity} pc(s) (₹${unitPrice}/pc = ₹${totalPrice})\n• Custom Text: "${customText || "None"}"\n• Graphic: ${uploadedImage ? "My Uploaded Photo (will send image here)" : presetId}`
+    `Hi WESTIQ! I'd like to order:\n• Product: Custom ${currentProduct.name}\n• Base Colour: ${baseColor.name}\n• Size: ${size}\n• Quantity: ${quantity} pc(s) (₹${unitPrice}/pc = ₹${totalPrice})\n• Custom Text: "${customText || "None"}"\n• Graphic: ${uploadedImage ? "My Uploaded Photo (will send image here)" : presetId}`
   )}`;
 
   return (

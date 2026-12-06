@@ -93,7 +93,7 @@ export default function Preloader({ onComplete }) {
       {/* Brand Stamp */}
       <div ref={labelRef} className="text-center">
         <p className="font-display font-extrabold text-xl tracking-tight text-[#141311]">
-          INKCRAFT<span className="text-[#E63B2E]">.</span>
+          WESTIQ<span className="text-[#E63B2E]">.</span>
         </p>
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#141311]/60 mt-1">
           Calibrating Print Press

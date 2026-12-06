@@ -12,7 +12,7 @@ export default function Navbar({ cartCount, onOpenCart, onScrollTo }) {
   ];
 
   const whatsappQuickUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi INKCRAFT STUDIO! I'd like to place a custom print order."
+    "Hi WESTIQ! I'd like to place a custom print order."
   )}`;
 
   return (

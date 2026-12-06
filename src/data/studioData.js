@@ -88,7 +88,7 @@ export const GRAPHIC_PRESETS = [
     name: "Cobalt Typo",
     badge: "Minimal",
     accent: "#1D4ED8",
-    text: "INKCRAFT ATELIER",
+    text: "WESTIQ ATELIER",
   },
   {
     id: "polaroid-love",

@@ -78,7 +78,7 @@ export default function HeroStage({ onStartCustomizing, onExploreCatalog }) {
     tshirt: "CHAI & CHAOS",
     mug: "MORNING BREW",
     keychain: "GOLDEN HR",
-    frame: "INKCRAFT",
+    frame: "WESTIQ",
   };
 
   return (
